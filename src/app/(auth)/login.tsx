@@ -32,7 +32,6 @@ export default function LoginScreen() {
       <SafeAreaView style={[styles.flex, { backgroundColor: theme.background }]}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.header}>
-            <ThemedText style={styles.mark}>🦆</ThemedText>
             <ThemedText type="display">Welcome back</ThemedText>
             <ThemedText themeColor="textSecondary">Log in to see who&apos;s nearby.</ThemedText>
           </View>

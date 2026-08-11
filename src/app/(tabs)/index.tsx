@@ -27,7 +27,6 @@ export default function HomeScreen() {
       <SafeAreaView edges={['top']} style={styles.safeHeader}>
         <View style={styles.headerRow}>
           <View style={styles.brandRow}>
-            <ThemedText style={styles.brandEmoji}>🦆</ThemedText>
             <View>
               <ThemedText type="sectionTitle">Nearby</ThemedText>
               <ThemedText type="caption" themeColor="textSecondary">
@@ -158,8 +157,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: -2,
     right: -2,
-    minWidth: 18,
-    height: 18,
+    minWidth: 20,
+    height: 20,
     borderRadius: 9,
     borderWidth: 2,
     alignItems: 'center',
@@ -167,8 +166,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 3,
   },
   bellBadgeText: {
+    position: 'relative',
+    bottom: 4,
+    textAlign: 'center',
     color: '#FFFFFF',
-    fontSize: 10,
+    fontSize: 8,
     fontWeight: '700',
   },
   segmented: {

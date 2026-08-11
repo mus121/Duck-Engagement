@@ -44,7 +44,14 @@ export function AnimatedSplashOverlay({ ready }: { ready: boolean }) {
     },
   });
 
-  const mark = <ThemedText style={styles.mark}>🦆</ThemedText>;
+  // const mark = (
+  //   <>
+  //     <ThemedText style={styles.mark}>🦆</ThemedText>
+  //     <ThemedText type="display" style={styles.heading}>
+  //       Duck Wave
+  //     </ThemedText>
+  //   </>
+  // );
 
   return animate ? (
     <Animated.View
@@ -55,10 +62,11 @@ export function AnimatedSplashOverlay({ ready }: { ready: boolean }) {
         }
       })}
       style={styles.splashOverlay}>
-      {mark}
+      {/* {mark} */}
     </Animated.View>
   ) : (
-    <View style={styles.splashOverlay}>{mark}</View>
+    // <View style={styles.splashOverlay}>{mark}</View>
+    <View style={styles.splashOverlay} />
   );
 }
 
@@ -66,9 +74,13 @@ const styles = StyleSheet.create({
   mark: {
     fontSize: 64,
   },
+  heading: {
+    marginTop: 12,
+    color: '#F5F1E6',
+  },
   splashOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: '#C1541E',
+    backgroundColor: '#14130F',
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 1000,

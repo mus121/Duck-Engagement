@@ -33,7 +33,6 @@ export default function SignupScreen() {
       <SafeAreaView style={[styles.flex, { backgroundColor: theme.background }]}>
         <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
           <View style={styles.header}>
-            <ThemedText style={styles.mark}>🦆</ThemedText>
             <ThemedText type="display">Join the community</ThemedText>
             <ThemedText themeColor="textSecondary">Create an account to start ducking.</ThemedText>
           </View>

@@ -1,3 +1,4 @@
+import { Image, type ImageSource } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useRef, useState } from "react";
@@ -20,23 +21,35 @@ import { useTheme } from "@/hooks/use-theme";
 
 const { width } = Dimensions.get("window");
 
-const slides = [
+const duckImage: ImageSource = require("@/assets/images/duck-premium.png");
+const locationImage: ImageSource = require("@/assets/images/location.png");
+const chatImage: ImageSource = require("@/assets/images/chat.png");
+
+type Slide = {
+  gradient: readonly [string, string];
+  title: string;
+  subtitle: string;
+  emoji?: string;
+  image?: ImageSource;
+};
+
+const slides: Slide[] = [
   {
-    emoji: "🦆",
-    gradient: ["#F5B93F", "#C1541E"] as const,
+    image: duckImage,
+    gradient: ["#C1541E", "#4B5A34"] as const,
     title: "Meet the Jeep Ducking tradition",
     subtitle:
       "Owners leave small rubber ducks on Jeeps they cross paths with — a wave hello from one trail lover to another.",
   },
   {
-    emoji: "📍",
-    gradient: ["#4B5A34", "#1A1A18"] as const,
+    image: locationImage,
+    gradient: ["#C1541E", "#4B5A34"] as const,
     title: "Find your local community",
     subtitle:
       "See nearby Jeep owners on the map, check out their rig, and say hi before you duck them.",
   },
   {
-    emoji: "💬",
+    image: chatImage,
     gradient: ["#C1541E", "#4B5A34"] as const,
     title: "Duck, chat, and connect",
     subtitle:
@@ -83,7 +96,15 @@ export default function OnboardingScreen() {
         {slides.map((slide) => (
           <View key={slide.title} style={[styles.slide, { width }]}>
             <LinearGradient colors={slide.gradient} style={styles.hero}>
-              <ThemedText style={styles.emoji}>{slide.emoji}</ThemedText>
+              {slide.image ? (
+                <Image
+                  source={slide.image}
+                  style={styles.heroImage}
+                  contentFit="contain"
+                />
+              ) : (
+                <ThemedText style={styles.emoji}>{slide.emoji}</ThemedText>
+              )}
             </LinearGradient>
           </View>
         ))}
@@ -159,9 +180,16 @@ const styles = StyleSheet.create({
     borderRadius: 110,
     alignItems: "center",
     justifyContent: "center",
+    overflow: "hidden",
+  },
+  heroImage: {
+    width: 140,
+    height: 140,
+    borderRadius: 32,
   },
   emoji: {
     fontSize: 88,
+    lineHeight: 96,
   },
   footer: {
     gap: Spacing.four,
